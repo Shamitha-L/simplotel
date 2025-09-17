@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Food Page</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-container {
+            width: 100%;
+            align-items: center;
+            background: #ff7b7b;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        nav ul {
+            display: flex;
+            font-size: 18px;
+            list-style: none;
+            font-weight: 500;
+            gap: 70px;
+            font-family: math;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            min-height: calc(100vh - 60px);
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 50%;
+            background: linear-gradient(to right, #fff3a0, #ffd1d1);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            letter-spacing: 0.4rem;
+            margin-bottom: 60px;
+            font-weight: 750;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            margin-bottom: 70px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .hero-text button {
+            padding: 12px 0px;
+            border: none;
+            background: #ff7b7b;
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 200px;
+        }
+
+        .hero-image {
+            flex: 1 1 50%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .section-two {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 60px;
+            background: linear-gradient(to right, #ffe8a0, #ffb6d9, #f7aaff);
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .image-grid {
+            display: flex;
+            gap: 20px;
+            width: 48%;
+            justify-content: flex-end;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .right-column {
+            flex: 1;
+            display: flex;
+        }
+
+        .text-box {
+            width: 36%;
+            background: #ff6f61;
+            padding: 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .text-box small {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .text-box-header {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: black;
+            letter-spacing: 0.1rem;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .arrow-image {
+            width: 30px;
+            height: 30px;
+        }
+
+        .arrow-image img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .text-box a {
+            text-decoration: none;
+            color: black;
+            font-weight: 500;
+        }
+
+        .image-left {
+            width: 100%;
+            height: 250px;
+        }
+
+        .image-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .image-right {
+            height: 520px;
+            width: 100%;
+        }
+
+        .image-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        @media (min-width: 768px) and (max-width: 900px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: #ff7b7b;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 200px;
+                text-align: right;
+                padding: 20px;
+            }
+            .left-column{
+                width: auto;
+            }
+
+            .main-container {
+                align-items: flex-end;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-text {
+                padding: 35px;
+            }
+
+            .hero-text,
+            .hero-image {
+                flex: 1 1 100%;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-two {
+                flex-direction: column;
+                padding: 35px;
+            }
+
+            .image-grid {
+
+                width: 100%;
+                justify-content: center;
+
+            }
+
+            .right-column img {
+                height: auto;
+            }
+
+            .text-box {
+
+                width: 70%;
+                padding: 40px;
+                margin-top: 20px;
+            }
+
+            .text-box-header {
+                font-size: 2.5rem;
+            }
+
+            .image-left {
+                width: 300px;
+                height: 250px;
+            }
+
+            .image-right {
+                height: 520px;
+                width: 300px;
+            }
+        }
+
+        /* Responsive */
+        @media(max-width: 767px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: #ff7b7b;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 200px;
+                text-align: right;
+                padding: 20px;
+            }
+
+            .main-container {
+                align-items: flex-end;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-text {
+                padding: 35px;
+            }
+
+            .hero-text,
+            .hero-image {
+                flex: 1 1 100%;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .section-two {
+                flex-direction: column;
+                padding: 35px;
+            }
+
+            .image-grid {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                justify-content: center;
+
+            }
+
+            .right-column img {
+                height: auto;
+            }
+
+            .text-box {
+                width: 100%;
+                padding: 40px;
+                margin-top: 20px;
+            }
+
+            .text-box-header {
+                font-size: 2rem;
+            }
+
+            .image-left {
+                width: 300px;
+                height: 250px;
+            }
+            .left-column{
+                width: auto;
+            }
+
+            .image-right {
+                height: 520px;
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+
+        <!-- Navbar -->
+        <nav>
+            <ul id="menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Order</a></li>
+                <li><a href="#">Food</a></li>
+                <li><a href="#">Restaurant</a></li>
+                <li><a href="#">Testimonials</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+            <div class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('show')">☰</div>
+        </nav>
+    </div>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>LOREM IPSUM</h1>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus
+                tristique.
+                Maecenas metus quam, rhoncus euismod lorem in, sollicitudin viverra eros. Donec dictum luctus quam
+                ut
+                tristique. Curabitur nec faucibus purus. Quisque congue sem nec justo mollis, in tincidunt erat
+                pretium.
+                Sed pulvinar, massa ac porta viverra.
+            </p>
+            <button>Click Me</button>
+        </div>
+        <div class="hero-image">
+            <img src="./pexels-robin-stickel-70497.jpg" alt="Burger and Fries">
+        </div>
+    </section>
+
+    <section class="section-two">
+        <div class="image-grid">
+            <div class="left-column">
+                <div class="image-left">
+                    <img src="./pexels-rachel-claire-6752433.jpg" alt="Food 1">
+                </div>
+                <div class="image-left">
+                    <img src="./pexels-eva-bronzini-6141651.jpg" alt="Street">
+
+                </div>
+            </div>
+
+            <div class="image-right">
+                <img src="./pexels-mister-mister-3434523.jpg" alt="Food 2">
+
+            </div>
+        </div>
+        </div>
+        <div class="text-box">
+            <small>LOREM IPSUM</small>
+            <div class="text-box-header">LOREM IPSUM<br>SET ADEMIR</div>
+            <div class="link">
+                <a href="#">Click</a>
+                <div class="arrow-image">
+                    <img src="./icons8-arrow-30.png" alt="arrow">
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
